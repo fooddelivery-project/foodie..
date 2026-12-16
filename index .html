@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie | Food Delivery</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: Arial, Helvetica, sans-serif; color: #252525; background: #fffaf5; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        button { font: inherit; cursor: pointer; }
+        .navbar { width: min(1160px, 92%); margin: auto; min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        header { background: #fff; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 14px #0000000c; }
+        .logo, footer h2 { font-size: 30px; font-weight: 800; color: #252525; }
+        .logo span, footer h2 span { color: #f36b35; }
+        nav ul { display: flex; gap: 26px; list-style: none; }
+        nav ul a { font-weight: 600; color: #555; transition: .2s; }
+        nav ul a:hover { color: #f36b35; }
+        .nav-btn, .main-btn { display: inline-block; background: #f36b35; color: white; padding: 12px 22px; border-radius: 9px; font-weight: 700; border: 0; transition: .2s; }
+        .nav-btn:hover, .main-btn:hover, .add-btn:hover { background: #d95120; transform: translateY(-2px); }
+        .hero { min-height: 510px; display: flex; align-items: center; background: linear-gradient(90deg, #171717e8, #17171770), url('https://images.unsplash.com/photo-1547592180-85f173990554?w=1600') center/cover; color: white; }
+        .hero-content { width: min(1160px, 92%); margin: auto; padding: 70px 0; }
+        .tag, .section-heading > span, .offers > span, .order > span, .about > span { color: #f36b35; font-weight: 800; letter-spacing: 2px; font-size: 13px; }
+        .hero h1 { font-size: clamp(38px, 6vw, 65px); line-height: 1.12; margin: 18px 0; max-width: 650px; }
+        .hero h1 span { color: #ff8a57; }
+        .hero p { max-width: 500px; color: #eee; margin-bottom: 26px; font-size: 17px; }
+        .hero-info { display: flex; gap: 45px; margin-top: 38px; }
+        .hero-info div { display: flex; flex-direction: column; }
+        .hero-info strong { font-size: 23px; }
+        .hero-info small { color: #ddd; }
+        .categories, .menu, .about, .contact, .order { width: min(1160px, 92%); margin: auto; }
+        .categories { padding: 55px 0 25px; text-align: center; }
+        .categories h2, .section-heading h2, .about h2, .contact h2, .order h2 { font-size: 32px; margin-bottom: 8px; }
+        .category-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 13px; margin-top: 22px; }
+        .category-container a { background: white; border: 1px solid #f1e4da; padding: 11px 19px; border-radius: 30px; font-weight: 700; transition: .2s; }
+        .category-container a:hover { background: #fff0e8; border-color: #f36b35; color: #d95120; }
+        .menu { padding: 65px 0; }
+        .section-heading { text-align: center; margin-bottom: 32px; }
+        .section-heading p, .order > p, .contact p { color: #777; }
+        .food-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .food-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 6px 24px #3a1e0b10; transition: .25s; }
+        .food-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px #3a1e0b18; }
+        .food-card img { display: block; width: 100%; height: 210px; object-fit: cover; }
+        .food-details { padding: 19px; }
+        .rating { color: #e69b21; font-size: 14px; font-weight: 700; }
+        .food-details h3 { font-size: 20px; margin: 7px 0; }
+        .food-details p { color: #777; min-height: 48px; font-size: 14px; }
+        .price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 17px; gap: 12px; }
+        .price-row strong { font-size: 19px; color: #f36b35; }
+        .add-btn { border: 0; background: #f36b35; color: white; padding: 10px 16px; border-radius: 8px; font-weight: 700; transition: .2s; }
+        .offers { margin: 25px auto 65px; width: min(1160px, 92%); text-align: center; background: #292522; color: white; border-radius: 18px; padding: 55px 20px; }
+        .offers h2 { font-size: clamp(25px, 4vw, 36px); margin: 8px 0; }
+        .offers p { color: #ddd; margin-bottom: 22px; }
+        .about { text-align: center; padding: 25px 0 70px; }
+        .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; }
+        .features div { background: white; border-radius: 13px; padding: 26px 18px; box-shadow: 0 5px 20px #3a1e0b0b; }
+        .features p { color: #777; margin-top: 7px; }
+        .order { max-width: 760px; padding: 55px 35px; margin-bottom: 65px; background: white; border-radius: 16px; box-shadow: 0 6px 25px #3a1e0b10; }
+        .order h2, .order > span, .order > p { display: block; text-align: center; }
+        .order form { margin-top: 25px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+        .order label { font-weight: 700; font-size: 14px; align-self: end; }
+        .order input, .order textarea { width: 100%; border: 1px solid #e5ddd7; border-radius: 8px; padding: 12px; font: inherit; outline: none; background: #fffdfb; }
+        .order input:focus, .order textarea:focus { border-color: #f36b35; }
+        .order textarea { min-height: 48px; resize: vertical; }
+        .full { grid-column: 1 / -1; }
+        .cart-panel { background: #fff7f1; border: 1px solid #f2dfd2; padding: 18px; border-radius: 12px; margin: 22px 0; }
+        .cart-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .cart-heading h3 { font-size: 20px; }
+        .cart-count { background: #f36b35; color: white; border-radius: 20px; padding: 2px 10px; font-size: 13px; }
+        .empty-cart { color: #888; text-align: center; padding: 20px 5px; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid #eadbd0; padding: 12px 0; }
+        .cart-item:last-child { border-bottom: 0; }
+        .cart-item-name { font-weight: 700; }
+        .cart-item-price { color: #777; font-size: 13px; }
+        .quantity-controls { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+        .quantity-controls button { width: 27px; height: 27px; border: 0; border-radius: 6px; background: #ffe2d2; color: #b94418; font-weight: 800; }
+        .remove-btn { background: transparent !important; color: #888 !important; font-size: 12px; width: auto !important; }
+        .cart-total { display: flex; justify-content: space-between; font-size: 19px; font-weight: 800; padding-top: 14px; }
+        .submit-btn { grid-column: 1 / -1; background: #f36b35; color: white; border: 0; border-radius: 8px; padding: 14px; font-weight: 800; margin-top: 10px; }
+        .submit-btn:hover { background: #d95120; }
+        .contact { text-align: center; padding: 10px 0 65px; }
+        .contact .main-btn { margin: 20px 8px 0; }
+        .back-btn { display: inline-block; margin-top: 20px; color: #f36b35; font-weight: 700; }
+        footer { background: #25211f; color: white; text-align: center; padding: 35px 15px; }
+        footer h2 { color: white; }
+        footer p { color: #ccc; margin-top: 5px; }
+        @media (max-width: 850px) { .food-container { grid-template-columns: repeat(2, minmax(0, 1fr)); } nav ul { gap: 13px; } }
+        @media (max-width: 620px) {
+            .navbar { flex-wrap: wrap; padding: 13px 0; gap: 10px; }
+            nav ul { order: 3; width: 100%; justify-content: space-between; gap: 8px; font-size: 13px; }
+            .logo { font-size: 25px; }
+            .nav-btn { padding: 9px 13px; font-size: 13px; }
+            .hero { min-height: 470px; }
+            .hero-info { gap: 25px; }
+            .food-container, .features { grid-template-columns: 1fr; }
+            .food-card img { height: 225px; }
+            .order { padding: 35px 18px; }
+            .order form { grid-template-columns: 1fr; }
+            .full, .submit-btn { grid-column: auto; }
+            .cart-item { align-items: flex-start; flex-direction: column; }
+            .quantity-controls { align-self: flex-end; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo">Foodie<span>.</span></a>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#order" class="nav-btn">Cart 🛒 <span id="nav-count">0</span></a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">WELCOME TO FOODIE</span>
+        <h1>Delicious Food,<br>Delivered With <span>Love.</span></h1>
+        <p>Enjoy delicious meals made with fresh ingredients. Your favorite food is just one click away!</p>
+        <a href="#menu" class="main-btn">Explore Menu →</a>
+        <div class="hero-info">
+            <div><strong>4.9/5</strong><small>Customer Rating</small></div>
+            <div><strong>1000+</strong><small>Happy Customers</small></div>
+        </div>
+    </div>
+</section>
+
+<section class="categories">
+    <h2>Explore Categories</h2>
+    <div class="category-container">
+        <a href="#burgers">🍔 Burgers</a>
+        <a href="#pizza">🍕 Pizza</a>
+        <a href="#pasta">🍝 Pasta</a>
+        <a href="#desserts">🍰 Desserts</a>
+        <a href="#drinks">🥤 Drinks</a>
+    </div>
+</section>
+
+<section class="menu" id="menu">
+    <div class="section-heading">
+        <span>OUR MENU</span>
+        <h2>Popular Dishes</h2>
+        <p>Choose more than one meal and add everything to your cart.</p>
+    </div>
+    <div class="food-container">
+        <div class="food-card" id="burgers">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Beef Burger">
+            <div class="food-details"><span class="rating">⭐ 4.9</span><h3>Classic Beef Burger</h3><p>Juicy beef, fresh lettuce and cheddar cheese.</p><div class="price-row"><strong>180 EGP</strong><button class="add-btn" data-name="Classic Beef Burger" data-price="180">Add +</button></div></div>
+        </div>
+        <div class="food-card" id="pizza">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Italian Pizza">
+            <div class="food-details"><span class="rating">⭐ 4.8</span><h3>Italian Pizza</h3><p>Fresh mozzarella, tomato sauce and basil.</p><div class="price-row"><strong>220 EGP</strong><button class="add-btn" data-name="Italian Pizza" data-price="220">Add +</button></div></div>
+        </div>
+        <div class="food-card" id="pasta">
+            <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600" alt="Creamy Pasta">
+            <div class="food-details"><span class="rating">⭐ 4.7</span><h3>Creamy Pasta</h3><p>Creamy sauce with parmesan cheese.</p><div class="price-row"><strong>150 EGP</strong><button class="add-btn" data-name="Creamy Pasta" data-price="150">Add +</button></div></div>
+        </div>
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600" alt="Cheese Burger">
+            <div class="food-details"><span class="rating">⭐ 4.9</span><h3>Cheese Burger</h3><p>Double cheese with special burger sauce.</p><div class="price-row"><strong>210 EGP</strong><button class="add-btn" data-name="Cheese Burger" data-price="210">Add +</button></div></div>
+        </div>
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=600" alt="Pepperoni Pizza">
+            <div class="food-details"><span class="rating">⭐ 4.8</span><h3>Pepperoni Pizza</h3><p>Classic pizza with pepperoni and cheese.</p><div class="price-row"><strong>250 EGP</strong><button class="add-btn" data-name="Pepperoni Pizza" data-price="250">Add +</button></div></div>
+        </div>
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600" alt="Spaghetti">
+            <div class="food-details"><span class="rating">⭐ 4.7</span><h3>Italian Spaghetti</h3><p>Fresh spaghetti with tomato sauce.</p><div class="price-row"><strong>170 EGP</strong><button class="add-btn" data-name="Italian Spaghetti" data-price="170">Add +</button></div></div>
+        </div>
+        <div class="food-card" id="desserts">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600" alt="Ice Cream">
+            <div class="food-details"><span class="rating">⭐ 4.9</span><h3>Ice Cream</h3><p>Creamy ice cream with chocolate.</p><div class="price-row"><strong>75 EGP</strong><button class="add-btn" data-name="Ice Cream" data-price="75">Add +</button></div></div>
+        </div>
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Chocolate Cake">
+            <div class="food-details"><span class="rating">⭐ 4.9</span><h3>Chocolate Cake</h3><p>Rich chocolate cake with smooth cream.</p><div class="price-row"><strong>95 EGP</strong><button class="add-btn" data-name="Chocolate Cake" data-price="95">Add +</button></div></div>
+        </div>
+        <div class="food-card" id="drinks">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600" alt="Fresh Juice">
+            <div class="food-details"><span class="rating">⭐ 4.8</span><h3>Fresh Juice</h3><p>Fresh seasonal fruit juice.</p><div class="price-row"><strong>55 EGP</strong><button class="add-btn" data-name="Fresh Juice" data-price="55">Add +</button></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="offers" id="offers">
+    <span>SPECIAL OFFER</span><h2>Get 20% OFF Your First Order!</h2>
+    <p>Enjoy delicious meals at special prices.</p><a href="#menu" class="main-btn">Choose Your Meals</a>
+</section>
+
+<section class="about" id="about">
+    <span>ABOUT US</span><h2>Why Choose Foodie?</h2>
+    <div class="features">
+        <div><h3>🍔 Fresh Food</h3><p>We use fresh ingredients for every meal.</p></div>
+        <div><h3>🚀 Fast Delivery</h3><p>We care about delivering your food quickly.</p></div>
+        <div><h3>❤️ Best Quality</h3><p>Our goal is to make every meal special.</p></div>
+    </div>
+</section>
+
+<section class="order" id="order">
+    <span>PLACE YOUR ORDER</span><h2>Complete Your Order</h2>
+    <p>Add multiple meals from the menu, then fill in your details.</p>
+
+    <div class="cart-panel">
+        <div class="cart-heading"><h3>Your Shopping Cart</h3><span class="cart-count" id="cart-count">0 items</span></div>
+        <div id="cart-items"><p class="empty-cart">Your cart is empty. Add a meal from the menu.</p></div>
+        <div class="cart-total"><span>Total</span><span id="cart-total">0 EGP</span></div>
+    </div>
+
+    <form id="order-form">
+        <label for="customer">Full Name</label>
+        <label for="phone">Phone Number</label>
+        <input type="text" id="customer" placeholder="Enter your full name" required>
+        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+        <label for="address" class="full">Delivery Address</label>
+        <textarea id="address" class="full" placeholder="Enter your address" required></textarea>
+        <label for="notes" class="full">Additional Notes</label>
+        <textarea id="notes" class="full" placeholder="Special requests (optional)"></textarea>
+        <button type="submit" class="submit-btn">Submit Order</button>
+    </form>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Us</h2><p>Have questions? We are happy to help.</p>
+    <a href="mailto:info@foodie.com" class="main-btn">Send Email</a><br>
+    <a href="#home" class="back-btn">Back to Home ↑</a>
+</section>
+
+<footer>
+    <h2>Foodie<span>.</span></h2>
+    <p>Delicious Food Delivered With Love.</p>
+    <p>© 2026 Foodie. All Rights Reserved.</p>
+</footer>
+
+<script>
+    let cart = [];
+
+    function updateCart() {
+        const cartItems = document.getElementById("cart-items");
+        const totalElement = document.getElementById("cart-total");
+        const countElement = document.getElementById("cart-count");
+        const navCount = document.getElementById("nav-count");
+
+        let total = 0;
+        let itemCount = 0;
+
+        if (cart.length === 0) {
+            cartItems.innerHTML = '<p class="empty-cart">Your cart is empty. Add a meal from the menu.</p>';
+        } else {
+            cartItems.innerHTML = "";
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                itemCount += item.quantity;
+
+                const row = document.createElement("div");
+                row.className = "cart-item";
+                row.innerHTML = `
+                    <div>
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${item.price} EGP each · ${item.price * item.quantity} EGP</div>
+                    </div>
+                    <div class="quantity-controls">
+                        <button type="button" onclick="changeQuantity(${index}, -1)">−</button>
+                        <strong>${item.quantity}</strong>
+                        <button type="button" onclick="changeQuantity(${index}, 1)">+</button>
+                        <button type="button" class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                    </div>
+                `;
+                cartItems.appendChild(row);
+            });
+        }
+
+        totalElement.textContent = total + " EGP";
+        countElement.textContent = itemCount + (itemCount === 1 ? " item" : " items");
+        navCount.textContent = itemCount;
+    }
+
+    document.querySelectorAll(".add-btn").forEach(button => {
+        button.addEventListener("click", () => {
+            const name = button.dataset.name;
+            const price = Number(button.dataset.price);
+            const existingItem = cart.find(item => item.name === name);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ name: name, price: price, quantity: 1 });
+            }
+
+            updateCart();
+            button.textContent = "Added ✓";
+            setTimeout(() => button.textContent = "Add +", 900);
+        });
+    });
+
+    function changeQuantity(index, amount) {
+        cart[index].quantity += amount;
+        if (cart[index].quantity <= 0) {
+            cart.splice(index, 1);
+        }
+        updateCart();
+    }
+
+    function removeItem(index) {
+        cart.splice(index, 1);
+        updateCart();
+    }
+
+    document.getElementById("order-form").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        if (cart.length === 0) {
+            alert("Please add at least one meal to your cart.");
+            return;
+        }
+
+        const customer = document.getElementById("customer").value;
+        const phone = document.getElementById("phone").value;
+        const address = document.getElementById("address").value;
+        const notes = document.getElementById("notes").value;
+        const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        const orderDetails = cart.map(item => `${item.name} x ${item.quantity}`).join("\n");
+
+        alert(`Thank you, ${customer}!\n\nYour order:\n${orderDetails}\n\nTotal: ${total} EGP\nPhone: ${phone}\nAddress: ${address}${notes ? "\nNotes: " + notes : ""}\n\nThis is a demo order; no payment or delivery request was sent.`);
+        this.reset();
+        cart = [];
+        updateCart();
+    });
+
+    updateCart();
+</script>
+</body>
+</html>
